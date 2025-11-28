@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>请输入您的手机号码</title>
+    <!-- Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#00f2ea',
+                        secondary: '#fe2c55',
+                        dark: '#121212',
+                        light: '#f5f5f5'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'shake': 'shake 0.5s cubic-bezier(.36,.07,.19,.97) both',
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-up': 'slideUp 0.5s ease-out',
+                    },
+                    keyframes: {
+                        shake: {
+                            '10%, 90%': { transform: 'translate3d(-1px, 0, 0)' },
+                            '20%, 80%': { transform: 'translate3d(2px, 0, 0)' },
+                            '30%, 50%, 70%': { transform: 'translate3d(-4px, 0, 0)' },
+                            '40%, 60%': { transform: 'translate3d(4px, 0, 0)' }
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .bg-gradient {
+                background: linear-gradient(135deg, #00f2ea 0%, #fe2c55 100%);
+            }
+            .input-focus {
+                @apply focus:ring-2 focus:ring-primary focus:border-primary focus:outline-none;
+            }
+            .btn-hover {
+                @apply hover:shadow-lg hover:scale-105 transition-all duration-300;
+            }
+            .btn-active {
+                @apply active:scale-95 transition-all duration-150;
+            }
+        }
+    </style>
+</head>
+<body class="bg-light min-h-screen flex flex-col">
+    <!-- 顶部装饰条 -->
+    <div class="h-2 bg-gradient"></div>
+    
+    <!-- 主容器 -->
+    <div class="container mx-auto px-4 py-8 flex-grow flex flex-col items-center justify-center max-w-md">
+        <!-- Logo区域 -->
+        <div class="mb-8 text-center animate-fade-in">
+            <div class="w-20 h-20 mx-auto bg-gradient rounded-full flex items-center justify-center shadow-lg mb-4">
+                <i class="fa fa-mobile text-white text-4xl"></i>
+            </div>
+            <h1 class="text-2xl font-bold text-dark text-shadow">请输入您的手机号码</h1>
+            <p class="text-gray-600 mt-2">我们将为您提供更多精彩内容</p>
+        </div>
+        
+        <!-- 表单区域 -->
+        <div class="w-full animate-slide-up">
+            <form id="phoneForm" class="space-y-6">
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <i class="fa fa-phone text-gray-400"></i>
+                    </div>
+                    <input 
+                        type="tel" 
+                        id="phoneInput" 
+                        class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg shadow-sm input-focus transition-all duration-300"
+                        placeholder="请输入11位手机号码" 
+                        maxlength="11"
+                        required
+                    >
+                </div>
+                
+                <!-- 错误提示 -->
+                <div id="errorMessage" class="hidden bg-red-50 border border-red-200 text-red-600 px-4 py-3 rounded-lg text-sm animate-shake">
+                    <i class="fa fa-exclamation-circle mr-2"></i>
+                    <span>请输入正确的11位手机号码</span>
+                </div>
+                
+                <!-- 提交按钮 -->
+                <button 
+                    type="submit" 
+                    id="submitBtn"
+                    class="w-full bg-secondary text-white font-medium py-3 px-4 rounded-lg shadow btn-hover btn-active flex items-center justify-center"
+                >
+                    <span>提交</span>
+                    <i class="fa fa-paper-plane ml-2"></i>
+                </button>
+            </form>
+        </div>
+        
+        <!-- 隐私提示 -->
+        <div class="mt-8 text-center text-xs text-gray-500">
+            <p>提交即表示您同意我们的<a href="#" class="text-primary underline">隐私政策</a></p>
+        </div>
+    </div>
+    
+    <!-- 成功提示模态框 -->
+    <div id="successModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg p-8 max-w-sm w-full mx-4 animate-fade-in">
+            <div class="text-center">
+                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fa fa-check text-green-500 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 mb-2">提交成功</h3>
+                <p class="text-gray-600 mb-6">感谢您的参与！</p>
+                <button id="closeModal" class="bg-primary text-white font-medium py-2 px-6 rounded-lg shadow btn-hover btn-active">
+                    确定
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 脚本 -->
+    <script src="script.js"></script>
+</body>
+</html>
